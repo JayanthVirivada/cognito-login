@@ -1,185 +1,544 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#10223A" />
-  <title>JSolutions | Sign in</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310223A'/%3E%3Cpath d='M19.5 8.5v9.7c0 2.6-1.9 4.3-4.4 4.3-1.6 0-2.9-.6-3.8-1.6' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <title>JSolutions | Job Portal</title>
   <link rel="stylesheet" href="/app.css" />
+
+  <style>
+    [hidden] {
+      display: none !important;
+    }
+
+    .shell.portal-mode {
+      display: block;
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    .shell.portal-mode .brand {
+      display: none;
+    }
+
+    .shell.portal-mode .panel {
+      width: 100%;
+      max-width: none;
+      min-height: 100vh;
+    }
+
+    .shell.portal-mode .panel-inner {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    .dashboard-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .dashboard-actions button {
+      margin: 0;
+      width: auto;
+      min-width: 145px;
+    }
+
+    .jobs-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .job-card {
+      padding: 16px;
+      border: 1px solid #d8e1e9;
+      border-radius: 12px;
+    }
+
+    .job-filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .job-filters .field {
+      flex: 1 1 220px;
+    }
+
+    #screen-settings #back-to-jobs {
+      margin-bottom: 22px;
+    }
+  </style>
 </head>
+
 <body>
   <div class="shell">
 
-    <!-- Left: brand panel (hidden on small screens) -->
     <aside class="brand">
       <div class="brand-top">
-        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M19.5 8.5v9.7c0 2.6-1.9 4.3-4.4 4.3-1.6 0-2.9-.6-3.8-1.6" fill="none" stroke-width="2.6" stroke-linecap="round"/></svg>
         <span>JSolutions</span>
       </div>
+
       <div class="brand-body">
-        <h2>Secure sign-in for your JSolutions account</h2>
+        <h2>Build your career with JSolutions</h2>
+
         <ul class="facts">
-          <li>
-            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Email verification when you create an account</span>
-          </li>
-          <li>
-            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Passwords are checked without being sent over the network</span>
-          </li>
-          <li>
-            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Two-step verification with an authenticator app</span>
-          </li>
+          <li>Secure account registration and email verification</li>
+          <li>Discover job opportunities from employers</li>
+          <li>Account security powered by Amazon Cognito</li>
         </ul>
       </div>
-      <p class="brand-foot">Sign-in secured by Amazon Cognito</p>
+
+      <p class="brand-foot">
+        Powered by AWS | Secured by Amazon Cognito
+      </p>
     </aside>
 
-    <!-- Right: the forms -->
     <main class="panel">
       <div class="panel-inner">
-        <div class="mobile-brand">
-          <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M19.5 8.5v9.7c0 2.6-1.9 4.3-4.4 4.3-1.6 0-2.9-.6-3.8-1.6" fill="none" stroke-width="2.6" stroke-linecap="round"/></svg>
-          <span>JSolutions</span>
-        </div>
+
+        <div class="mobile-brand">JSolutions</div>
 
         <h1 id="title">Sign in</h1>
         <p id="message" class="message" role="alert"></p>
 
-        <!-- Create account -->
+        <!-- SIGNUP -->
         <form id="screen-signup" class="screen" hidden>
-          <p class="lede">Create an account with your email. We will send a 6-digit code to confirm it.</p>
+          <p class="lede">Create your JSolutions account.</p>
+
           <div class="field">
             <label for="su-email">Email</label>
             <input id="su-email" type="email" autocomplete="email" required />
           </div>
+
           <div class="field">
             <label for="su-password">Password</label>
             <div class="pw">
-              <input id="su-password" type="password" autocomplete="new-password" minlength="8" required />
-              <button type="button" class="reveal" data-reveal="su-password" aria-label="Show password">Show</button>
+              <input id="su-password" type="password"
+                     autocomplete="new-password" minlength="8" required />
+              <button type="button" class="reveal" data-reveal="su-password">
+                Show
+              </button>
             </div>
-            <p class="hint">At least 8 characters, with upper case, lower case, a number and a symbol.</p>
           </div>
-          <button class="btn primary" type="submit">Create account</button>
-          <p class="alt">Already have an account? <a href="#" data-go="login">Sign in</a></p>
+
+          <fieldset class="field">
+            <legend>I want to join as</legend>
+            <label style="display:block;margin:12px 0">
+              <input type="radio" name="account-type"
+                     value="JOB_SEEKER" checked required />
+              Job Seeker — Find and apply for jobs
+            </label>
+            <label style="display:block;margin:12px 0">
+              <input type="radio" name="account-type" value="EMPLOYER" />
+              Employer — Post jobs and hire candidates
+            </label>
+          </fieldset>
+
+          <div id="su-company-field" class="field" hidden>
+            <label for="su-company">Company Name</label>
+            <input id="su-company" type="text" maxlength="150"
+                   autocomplete="organization"
+                   placeholder="Enter your company name" />
+            <p class="hint">
+              Employer accounts require approval before employer features
+              become available.
+            </p>
+          </div>
+
+          <button type="submit" class="btn primary">Create account</button>
+
+          <p class="alt">
+            Already registered?
+            <a href="#" data-go="login">Sign in</a>
+          </p>
         </form>
 
-        <!-- Verify email -->
+        <!-- EMAIL VERIFICATION -->
         <form id="screen-verify" class="screen" hidden>
-          <p class="lede">Enter the 6-digit code we sent to your email.</p>
+          <p class="lede">
+            Enter the verification code sent to your email.
+          </p>
+
           <div class="field">
             <label for="vf-code">Verification code</label>
-            <input id="vf-code" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required />
+            <input
+              id="vf-code"
+              class="code"
+              autocomplete="one-time-code"
+              maxlength="6"
+              required
+            />
           </div>
-          <button class="btn primary" type="submit">Verify email</button>
-          <p class="alt">Did not get a code? <a href="#" id="resend">Send a new code</a></p>
+
+          <button type="submit" class="btn primary">
+            Verify email
+          </button>
+
+          <p class="alt">
+            <a href="#" id="resend">Resend code</a>
+          </p>
         </form>
 
-        <!-- Sign in -->
+        <!-- LOGIN -->
         <form id="screen-login" class="screen" hidden>
-          <p class="lede">Welcome back. Sign in to continue.</p>
+          <p class="lede">
+            Welcome back. Sign in to continue.
+          </p>
+
           <div class="field">
             <label for="li-email">Email</label>
-            <input id="li-email" type="email" autocomplete="email" required />
+            <input
+              id="li-email"
+              type="email"
+              autocomplete="email"
+              required
+            />
           </div>
+
           <div class="field">
             <div class="label-row">
               <label for="li-password">Password</label>
-              <a href="#" data-go="forgot">Forgot password?</a>
+              <a href="#" data-go="forgot">
+                Forgot password?
+              </a>
             </div>
+
             <div class="pw">
-              <input id="li-password" type="password" autocomplete="current-password" required />
-              <button type="button" class="reveal" data-reveal="li-password" aria-label="Show password">Show</button>
+              <input
+                id="li-password"
+                type="password"
+                autocomplete="current-password"
+                required
+              />
+
+              <button
+                type="button"
+                class="reveal"
+                data-reveal="li-password"
+              >
+                Show
+              </button>
             </div>
           </div>
-          <button class="btn primary" type="submit">Sign in</button>
-          <p class="alt">New here? <a href="#" data-go="signup">Create an account</a></p>
+
+          <button type="submit" class="btn primary">
+            Sign in
+          </button>
+
+          <p class="alt">
+            New here?
+            <a href="#" data-go="signup">
+              Create an account
+            </a>
+          </p>
         </form>
 
-        <!-- Two-step verification -->
+        <!-- MFA -->
         <form id="screen-otp" class="screen" hidden>
-          <p class="lede">Enter the 6-digit code from your authenticator app.</p>
+          <p class="lede">
+            Enter your verification code.
+          </p>
+
           <div id="qr-box" class="qr" hidden>
-            <img id="qr" alt="QR code for your authenticator app" width="168" height="168" />
-            <p class="hint">Scan this code with Google Authenticator, Microsoft Authenticator or a similar app. If you cannot scan it, enter this key instead:</p>
+            <img
+              id="qr"
+              alt="Authenticator setup QR code"
+              width="168"
+              height="168"
+            />
+
+            <p class="hint">
+              Scan the QR code using your authenticator app.
+            </p>
+
             <code id="secret"></code>
           </div>
+
           <div class="field">
             <label for="otp-code">Verification code</label>
-            <input id="otp-code" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required />
+            <input
+              id="otp-code"
+              class="code"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              maxlength="6"
+              required
+            />
           </div>
-          <button class="btn primary" type="submit">Verify</button>
+
+          <button type="submit" class="btn primary">
+            Verify
+          </button>
         </form>
 
-        <!-- Forgot password -->
+        <!-- FORGOT PASSWORD -->
         <form id="screen-forgot" class="screen" hidden>
-          <p class="lede">Enter your email and we will send a code to reset your password.</p>
+          <p class="lede">
+            Enter your email to receive a password reset code.
+          </p>
+
           <div class="field">
             <label for="fp-email">Email</label>
-            <input id="fp-email" type="email" autocomplete="email" required />
+            <input
+              id="fp-email"
+              type="email"
+              autocomplete="email"
+              required
+            />
           </div>
-          <button class="btn primary" type="submit">Send reset code</button>
-          <p class="alt"><a href="#" data-go="login">Back to sign in</a></p>
+
+          <button type="submit" class="btn primary">
+            Send reset code
+          </button>
+
+          <p class="alt">
+            <a href="#" data-go="login">
+              Back to sign in
+            </a>
+          </p>
         </form>
 
-        <!-- Reset password -->
+        <!-- RESET PASSWORD -->
         <form id="screen-reset" class="screen" hidden>
-          <p class="lede">Enter the code we emailed you and choose a new password.</p>
+          <p class="lede">
+            Enter your reset code and new password.
+          </p>
+
           <div class="field">
             <label for="rp-code">Verification code</label>
-            <input id="rp-code" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required />
+            <input
+              id="rp-code"
+              class="code"
+              autocomplete="one-time-code"
+              required
+            />
           </div>
+
           <div class="field">
             <label for="rp-password">New password</label>
+
             <div class="pw">
-              <input id="rp-password" type="password" autocomplete="new-password" required />
-              <button type="button" class="reveal" data-reveal="rp-password" aria-label="Show password">Show</button>
+              <input
+                id="rp-password"
+                type="password"
+                autocomplete="new-password"
+                required
+              />
+
+              <button
+                type="button"
+                class="reveal"
+                data-reveal="rp-password"
+              >
+                Show
+              </button>
             </div>
           </div>
-          <button class="btn primary" type="submit">Set new password</button>
+
+          <button type="submit" class="btn primary">
+            Set new password
+          </button>
         </form>
 
-        <!-- Signed in -->
+        <!-- JOB DASHBOARD -->
         <section id="screen-home" class="screen" hidden>
+
           <div class="account">
-            <span id="avatar" class="avatar" aria-hidden="true"></span>
+            <span
+              id="avatar"
+              class="avatar"
+              aria-hidden="true"
+            ></span>
+
             <div>
-              <p class="account-label">Signed in as</p>
-              <p id="who" class="account-email"></p>
+              <p class="account-label">
+                Signed in as
+              </p>
+
+              <p
+                id="who"
+                class="account-email"
+              ></p>
             </div>
           </div>
 
+          <div class="jobs-dashboard">
+
+            <div class="dashboard-heading">
+              <h2>Find your next opportunity</h2>
+
+              <p class="lede">
+                Explore job opportunities available on JSolutions.
+              </p>
+            </div>
+
+            <div class="job-filters">
+
+              <div class="field">
+                <label for="job-search">
+                  Search jobs
+                </label>
+
+                <input
+                  id="job-search"
+                  type="search"
+                  placeholder="Job title or company"
+                  autocomplete="off"
+                />
+              </div>
+
+              <div class="field">
+                <label for="job-location">
+                  Location
+                </label>
+
+                <select id="job-location">
+                  <option value="">
+                    All locations
+                  </option>
+                </select>
+              </div>
+
+              <button
+                id="search-jobs"
+                type="button"
+                class="btn primary"
+              >
+                Search Jobs
+              </button>
+
+            </div>
+
+            <div class="job-results">
+              <h3>Available Jobs</h3>
+
+              <p id="jobs-status" role="status">
+                Job listings will appear here.
+              </p>
+
+              <div
+                id="jobs-list"
+                class="jobs-list"
+                aria-live="polite"
+              ></div>
+            </div>
+
+          </div>
+
+          <!-- DASHBOARD ACTIONS -->
+          <div class="dashboard-actions">
+
+            <button
+              id="open-settings"
+              type="button"
+              class="btn ghost"
+            >
+              Account Settings
+            </button>
+
+            <button
+              id="logout"
+              type="button"
+              class="btn ghost"
+            >
+              Sign out
+            </button>
+
+          </div>
+
+        </section>
+
+        <!-- ACCOUNT SETTINGS -->
+        <section
+          id="screen-settings"
+          class="screen"
+          hidden
+        >
+
+          <button
+            id="back-to-jobs"
+            type="button"
+            class="btn ghost"
+          >
+            Back to Jobs
+          </button>
+
           <form id="change-pw" class="block">
+
             <h2>Change password</h2>
+
             <div class="field">
-              <label for="cp-old">Current password</label>
+              <label for="cp-old">
+                Current password
+              </label>
+
               <div class="pw">
-                <input id="cp-old" type="password" autocomplete="current-password" required />
-                <button type="button" class="reveal" data-reveal="cp-old" aria-label="Show password">Show</button>
+                <input
+                  id="cp-old"
+                  type="password"
+                  autocomplete="current-password"
+                  required
+                />
+
+                <button
+                  type="button"
+                  class="reveal"
+                  data-reveal="cp-old"
+                >
+                  Show
+                </button>
               </div>
             </div>
+
             <div class="field">
-              <label for="cp-new">New password</label>
+              <label for="cp-new">
+                New password
+              </label>
+
               <div class="pw">
-                <input id="cp-new" type="password" autocomplete="new-password" required />
-                <button type="button" class="reveal" data-reveal="cp-new" aria-label="Show password">Show</button>
+                <input
+                  id="cp-new"
+                  type="password"
+                  autocomplete="new-password"
+                  required
+                />
+
+                <button
+                  type="button"
+                  class="reveal"
+                  data-reveal="cp-new"
+                >
+                  Show
+                </button>
               </div>
             </div>
-            <button class="btn primary" type="submit">Update password</button>
+
+            <button
+              type="submit"
+              class="btn primary"
+            >
+              Update password
+            </button>
+
           </form>
 
-          <button id="logout" type="button" class="btn ghost">Sign out</button>
         </section>
+
       </div>
 
-      <footer class="legal">&copy; 2026 JSolutions</footer>
+      <footer class="legal">
+        &copy; 2026 JSolutions
+      </footer>
     </main>
+
   </div>
 
   <script type="module" src="/app.js"></script>
